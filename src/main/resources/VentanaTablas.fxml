@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GUI.Controller">
+    <children>
+        <Text layoutX="22.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Videojuegos populares 1980 - 2025" AnchorPane.leftAnchor="22.0" AnchorPane.topAnchor="14.1015625">
+            <font>
+                <Font name="System Bold" size="24.0" />
+            </font>
+        </Text>
+
+        <TableView fx:id="tablaJuegos" layoutX="22.0" layoutY="58.0" prefHeight="515.0" prefWidth="650.0" AnchorPane.bottomAnchor="27.0" AnchorPane.leftAnchor="22.0" AnchorPane.rightAnchor="228.0" AnchorPane.topAnchor="58.0">
+            <columns>
+                <TableColumn fx:id="colIndex" prefWidth="50.0" text="Index" />
+                <TableColumn fx:id="colTitulo" prefWidth="150.0" text="Titulo" />
+                <TableColumn fx:id="colRelease" prefWidth="80.0" text="Release" />
+                <TableColumn fx:id="colTeam" prefWidth="100.0" text="Team" />
+                <TableColumn fx:id="colRating" prefWidth="60.0" text="Rating" />
+                <TableColumn fx:id="colTimesListed" prefWidth="80.0" text="Listed" />
+                <TableColumn fx:id="colNumReviews" prefWidth="80.0" text="Reviews #" />
+                <TableColumn fx:id="colGenres" prefWidth="100.0" text="Genres" />
+                <TableColumn fx:id="colSummary" prefWidth="150.0" text="Summary" />
+                <TableColumn fx:id="colReviewsTexto" prefWidth="150.0" text="Review Text" />
+                <TableColumn fx:id="colPlays" prefWidth="70.0" text="Plays" />
+                <TableColumn fx:id="colPlaying" prefWidth="70.0" text="Playing" />
+                <TableColumn fx:id="colBacklogs" prefWidth="70.0" text="Backlogs" />
+                <TableColumn fx:id="colWishlist" prefWidth="70.0" text="Wishlist" />
+            </columns>
+        </TableView>
+
+        <Text layoutX="685.0" layoutY="75.0" text="Filtrar por Categoria" AnchorPane.rightAnchor="88.0" />
+        <ComboBox fx:id="comboCategoria" layoutX="685.0" layoutY="85.0" prefWidth="190.0" promptText="Seleccionar..." AnchorPane.rightAnchor="25.0" />
+
+        <Text layoutX="685.0" layoutY="145.0" text="Dirección del Orden" AnchorPane.rightAnchor="88.0" />
+        <ComboBox fx:id="comboOrden" layoutX="685.0" layoutY="155.0" prefWidth="190.0" promptText="Orden..." AnchorPane.rightAnchor="25.0" />
+
+        <Text layoutX="760.0" layoutY="284.0" text="Gráficas" AnchorPane.rightAnchor="98.0" />
+        <Button fx:id="botonGraficas" layoutX="737.0" layoutY="288.0" prefWidth="85.0" text="Ver" AnchorPane.rightAnchor="78.0" />
+        <Button fx:id="botonOrdenar" layoutX="738.0" layoutY="200.0" onAction="#ejecutarOrdenamiento" prefWidth="85.0" text="Ordenar" AnchorPane.rightAnchor="77.0" />
+
+        <Text layoutX="685.0" layoutY="410.0" text="Algoritmo" AnchorPane.rightAnchor="150.0" />
+        <ComboBox fx:id="comboAlgoritmo" layoutX="685.0" layoutY="420.0" prefWidth="190.0" promptText="Selección..." AnchorPane.rightAnchor="25.0" />
+
+        <Text layoutX="758.0" layoutY="520.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tiempos" AnchorPane.bottomAnchor="76.0" AnchorPane.rightAnchor="95.0" />
+        <Button layoutX="755.0" layoutY="530.0" mnemonicParsing="false" prefWidth="85.0" text="Ver" AnchorPane.bottomAnchor="44.0" AnchorPane.rightAnchor="78.0" />
+    </children>
+</AnchorPane>
