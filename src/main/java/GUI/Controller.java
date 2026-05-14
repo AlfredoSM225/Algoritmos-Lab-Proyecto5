@@ -61,7 +61,7 @@ public class Controller implements Initializable {
         comboOrden.setItems(FXCollections.observableArrayList("Ascendente", "Descendente"));
         comboOrden.getSelectionModel().select("Descendente");
 
-        comboAlgoritmo.setItems(FXCollections.observableArrayList("Selección"));
+        comboAlgoritmo.setItems(FXCollections.observableArrayList("Selección", "QuickSort", "Shell", "Java Sort", "Java Parallel"));
         comboAlgoritmo.getSelectionModel().selectFirst();
 
         tablaJuegos.getItems().setAll(lector.getArregloVideojuegos());
