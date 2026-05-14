@@ -1,14 +1,29 @@
 package Algoritmos;
 
 import GestorVideojuegos.Videojuego;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.Comparator;
-import java.text.SimpleDateFormat;
 import java.util.Locale;
 
 public class JSort {
 
+    private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("MMM dd, yyyy", Locale.ENGLISH);
+
     public JSort() {
+    }
+
+    private LocalDate safeParse(String dateStr) {
+        try {
+            if (dateStr == null || dateStr.isEmpty() || dateStr.equals("TBD")) {
+                return LocalDate.MIN;
+            }
+            return LocalDate.parse(dateStr, FORMATTER);
+        } catch (Exception e) {
+            return LocalDate.MIN;
+        }
     }
 
     public void ordenarIndex(Videojuego[] a, boolean asc) {
@@ -24,13 +39,12 @@ public class JSort {
     }
 
     public void ordenarRelease(Videojuego[] a, boolean asc) {
-        SimpleDateFormat sdf = new SimpleDateFormat("MMM dd, yyyy", Locale.ENGLISH);
         Comparator<Videojuego> comp = (v1, v2) -> {
-            try {
-                return sdf.parse(v1.getRelease()).compareTo(sdf.parse(v2.getRelease()));
-            } catch (Exception e) { return 0; }
+            LocalDate d1 = safeParse(v1.getRelease());
+            LocalDate d2 = safeParse(v2.getRelease());
+            return d1.compareTo(d2);
         };
-        if (!asc) comp = comp.reversed();
+        if (!asc) { comp = comp.reversed(); }
         Arrays.sort(a, comp);
     }
 

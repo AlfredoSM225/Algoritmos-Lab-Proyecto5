@@ -1,7 +1,6 @@
 package Algoritmos;
 
 import GestorVideojuegos.Videojuego;
-
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -67,6 +66,44 @@ public class ControlAlgoritmos {
                 case "Backlogs": alg.ordenarBacklogs(datos, datos.length, asc); break;
                 case "Wishlist": alg.ordenarWishlist(datos, datos.length, asc); break;
             }
+        } else if (algoritmo.equals("MergeSort")) {
+            MergeSort alg = new MergeSort();
+
+            switch (categoria) {
+                case "Index": alg.ordenarIndex(datos, datos.length, asc); break;
+                case "Titulo": alg.ordenarTitulo(datos, datos.length, asc); break;
+                case "Release": alg.ordenarRelease(datos, datos.length, asc); break;
+                case "Team": alg.ordenarTeam(datos, datos.length, asc); break;
+                case "Rating": alg.ordenarRating(datos, datos.length, asc); break;
+                case "Times Listed": alg.ordenarTimesListed(datos, datos.length, asc); break;
+                case "Num Reviews": alg.ordenarNumReviews(datos, datos.length, asc); break;
+                case "Genres": alg.ordenarGenres(datos, datos.length, asc); break;
+                case "Summary": alg.ordenarSummary(datos, datos.length, asc); break;
+                case "Reviews": alg.ordenarReviews(datos, datos.length, asc); break;
+                case "Plays": alg.ordenarPlays(datos, datos.length, asc); break;
+                case "Playing": alg.ordenarPlaying(datos, datos.length, asc); break;
+                case "Backlogs": alg.ordenarBacklogs(datos, datos.length, asc); break;
+                case "Wishlist": alg.ordenarWishlist(datos, datos.length, asc); break;
+            }
+        } else if (algoritmo.equals("Radix")) {
+            Radix alg = new Radix();
+
+            switch (categoria) {
+                case "Index": alg.ordenarIndex(datos, datos.length, asc); break;
+                case "Titulo": alg.ordenarTitulo(datos, datos.length, asc); break;
+                case "Release": alg.ordenarRelease(datos, datos.length, asc); break;
+                case "Team": alg.ordenarTeam(datos, datos.length, asc); break;
+                case "Rating": alg.ordenarRating(datos, datos.length, asc); break;
+                case "Times Listed": alg.ordenarTimesListed(datos, datos.length, asc); break;
+                case "Num Reviews": alg.ordenarNumReviews(datos, datos.length, asc); break;
+                case "Genres": alg.ordenarGenres(datos, datos.length, asc); break;
+                case "Summary": alg.ordenarSummary(datos, datos.length, asc); break;
+                case "Reviews": alg.ordenarReviews(datos, datos.length, asc); break;
+                case "Plays": alg.ordenarPlays(datos, datos.length, asc); break;
+                case "Playing": alg.ordenarPlaying(datos, datos.length, asc); break;
+                case "Backlogs": alg.ordenarBacklogs(datos, datos.length, asc); break;
+                case "Wishlist": alg.ordenarWishlist(datos, datos.length, asc); break;
+            }
         } else if (algoritmo.equals("Java Sort")) {
             JSort alg = new JSort();
             switch (categoria) {
@@ -111,7 +148,7 @@ public class ControlAlgoritmos {
     public Map<String, Long> obtenerTiempos(String categoria, boolean asc, Videojuego[] datosOriginales) {
         Map<String, Long> resultados = new LinkedHashMap<>();
 
-        String[] algoritmos = {"Selección", "QuickSort", "Shell", "Java Sort", "Java Parallel"};
+        String[] algoritmos = {"Selección", "QuickSort", "Shell", "MergeSort", "Radix", "Java Sort", "Java Parallel"};
 
         for (String nombre : algoritmos) {
             Videojuego[] copia = datosOriginales.clone();
@@ -122,4 +159,3 @@ public class ControlAlgoritmos {
         return resultados;
     }
 }
-
