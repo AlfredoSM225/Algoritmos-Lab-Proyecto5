@@ -6,6 +6,10 @@ import java.util.Map;
 
 public class ControlAlgoritmos {
 
+    public ControlAlgoritmos() {
+    }
+
+    // Ejecuta el algoritmo seleccionado sobre la categoría indicada y retorna el tiempo invertido en nanosegundos.
     public long ordenar(String algoritmo, String categoria, boolean asc, Videojuego[] datos) {
         long tiempoInicio = System.nanoTime();
         if (algoritmo.equals("Selección")) {
@@ -145,6 +149,7 @@ public class ControlAlgoritmos {
         return (tiempoFinal - tiempoInicio);
     }
 
+    // Evalúa consecutivamente todos los algoritmos disponibles con una copia de los datos y recopila los tiempos resultantes.
     public Map<String, Long> obtenerTiempos(String categoria, boolean asc, Videojuego[] datosOriginales) {
         Map<String, Long> resultados = new LinkedHashMap<>();
 

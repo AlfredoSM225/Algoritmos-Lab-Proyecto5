@@ -10,6 +10,7 @@ public class Seleccion {
     public Seleccion() {
     }
 
+    // Métodos para ordenamiento
     public void ordenarIndex(Videojuego[] a, int n, boolean asc) {
         for (int i = 0; i < n - 1; i++) {
             int k = i;
@@ -225,5 +226,4 @@ public class Seleccion {
             a[k] = temp;
         }
     }
-
 }

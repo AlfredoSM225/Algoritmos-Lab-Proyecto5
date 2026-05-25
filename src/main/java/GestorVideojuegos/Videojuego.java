@@ -33,6 +33,7 @@ public class Videojuego {
         wishlist = convertirK(categorias[13]);
     }
 
+    // Convierte una cadena de texto a un valor numérico entero.
     private int convertirInt(String s) {
         try {
             return Integer.parseInt(s);
@@ -41,6 +42,7 @@ public class Videojuego {
         }
     }
 
+    // Transforma una cadena de texto a un valor numérico de punto flotante.
     private double convertirDouble(String s) {
         if (s == null || s.isEmpty() || s.equalsIgnoreCase("null")) {
             return 0.0;
@@ -52,6 +54,7 @@ public class Videojuego {
         }
     }
 
+    // Convierte valores de formato K a enteros.
     private int convertirK(String s) {
         if (s == null || s.isEmpty() || s.equalsIgnoreCase("null")) {
             return 0;

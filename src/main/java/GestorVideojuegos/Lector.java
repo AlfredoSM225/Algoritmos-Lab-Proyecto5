@@ -12,6 +12,7 @@ public class Lector {
         juegos = new ArrayList<>();
     }
 
+    // Lee y procesa el archivo CSV de videojuegos metiendo las filas válidas en objetos Videojuego.
     public void leer(String ruta) {
         try {
             File archivo = new File(ruta);
@@ -42,6 +43,7 @@ public class Lector {
         }
     }
 
+    // Remueve las comillas externas duplicadas y limpia los espacios vacíos de un campo de texto leído.
     private String limpiarCampo(String s) {
         if (s == null || s.isEmpty()) {
             return "";
@@ -58,6 +60,7 @@ public class Lector {
         return resultado;
     }
 
+    // Convierte y retorna la lista interna de videojuegos acumulados en un arreglo clásico.
     public Videojuego[] getArregloVideojuegos() {
         Videojuego[] copia = new Videojuego[juegos.size()];
         for (int i = 0; i < juegos.size(); i++) {

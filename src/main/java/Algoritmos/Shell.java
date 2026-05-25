@@ -16,6 +16,7 @@ public class Shell {
         a[j] = temp;
     }
 
+    // Métodos para ordenamiento
     public void ordenarIndex(Videojuego[] a, int n, boolean asc) {
         int inter = n, band;
         while (inter > 1) {

@@ -16,6 +16,7 @@ public class QuickSort {
         a[j] = temp;
     }
 
+    // Métodos para ordenamiento
     public void ordenarIndex(Videojuego[] a, int ini, int fin, boolean asc) {
         int izq = ini, der = fin, pos = ini;
         boolean band = true;

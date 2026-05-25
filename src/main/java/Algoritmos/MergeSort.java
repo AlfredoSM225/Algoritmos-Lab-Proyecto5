@@ -10,6 +10,7 @@ public class MergeSort {
     public MergeSort() {
     }
 
+    // Métodos para ordenamiento
     public void ordenarIndex(Videojuego[] a, int n, boolean asc) {
         if (n <= 1) {
             return;
@@ -262,6 +263,7 @@ public class MergeSort {
         mergeWishlist(a, izq, der, m, n - m, asc);
     }
 
+    // Fusiona de forma ordenada dos subarreglos basándose en el atributo index.
     private void mergeIndex(Videojuego[] a, Videojuego[] l, Videojuego[] r, int left, int right, boolean asc) {
         int i = 0, j = 0, k = 0;
         while (i < left && j < right) {
@@ -279,6 +281,7 @@ public class MergeSort {
         }
     }
 
+    // Fusiona de forma ordenada dos subarreglos basándose alfabéticamente en el atributo titulo.
     private void mergeTitulo(Videojuego[] a, Videojuego[] l, Videojuego[] r, int left, int right, boolean asc) {
         int i = 0, j = 0, k = 0;
         while (i < left && j < right) {
@@ -297,6 +300,7 @@ public class MergeSort {
         }
     }
 
+    // Fusiona de forma ordenada dos subarreglos basándose cronológicamente en la fecha de lanzamiento (release).
     private void mergeRelease(Videojuego[] a, Videojuego[] l, Videojuego[] r, int left, int right, boolean asc) {
         SimpleDateFormat sdf = new SimpleDateFormat("MMM dd, yyyy", Locale.ENGLISH);
         int i = 0, j = 0, k = 0;
@@ -321,6 +325,7 @@ public class MergeSort {
         }
     }
 
+    // Fusiona de forma ordenada dos subarreglos basándose alfabéticamente en el atributo team.
     private void mergeTeam(Videojuego[] a, Videojuego[] l, Videojuego[] r, int left, int right, boolean asc) {
         int i = 0, j = 0, k = 0;
         while (i < left && j < right) {
@@ -339,6 +344,7 @@ public class MergeSort {
         }
     }
 
+    // Fusiona de forma ordenada dos subarreglos basándose en el atributo rating.
     private void mergeRating(Videojuego[] a, Videojuego[] l, Videojuego[] r, int left, int right, boolean asc) {
         int i = 0, j = 0, k = 0;
         while (i < left && j < right) {
@@ -356,6 +362,7 @@ public class MergeSort {
         }
     }
 
+    // Fusiona de forma ordenada dos subarreglos basándose en el atributo timesListed.
     private void mergeTimesListed(Videojuego[] a, Videojuego[] l, Videojuego[] r, int left, int right, boolean asc) {
         int i = 0, j = 0, k = 0;
         while (i < left && j < right) {
@@ -373,6 +380,7 @@ public class MergeSort {
         }
     }
 
+    // Fusiona de forma ordenada dos subarreglos basándose en el atributo numReviews.
     private void mergeNumReviews(Videojuego[] a, Videojuego[] l, Videojuego[] r, int left, int right, boolean asc) {
         int i = 0, j = 0, k = 0;
         while (i < left && j < right) {
@@ -390,6 +398,7 @@ public class MergeSort {
         }
     }
 
+    // Fusiona de forma ordenada dos subarreglos basándose alfabéticamente en el atributo genres.
     private void mergeGenres(Videojuego[] a, Videojuego[] l, Videojuego[] r, int left, int right, boolean asc) {
         int i = 0, j = 0, k = 0;
         while (i < left && j < right) {
@@ -408,6 +417,7 @@ public class MergeSort {
         }
     }
 
+    // Fusiona de forma ordenada dos subarreglos basándose alfabéticamente en el atributo summary.
     private void mergeSummary(Videojuego[] a, Videojuego[] l, Videojuego[] r, int left, int right, boolean asc) {
         int i = 0, j = 0, k = 0;
         while (i < left && j < right) {
@@ -426,6 +436,7 @@ public class MergeSort {
         }
     }
 
+    // Fusiona de forma ordenada dos subarreglos basándose alfabéticamente en el atributo reviewsTexto.
     private void mergeReviews(Videojuego[] a, Videojuego[] l, Videojuego[] r, int left, int right, boolean asc) {
         int i = 0, j = 0, k = 0;
         while (i < left && j < right) {
@@ -444,6 +455,7 @@ public class MergeSort {
         }
     }
 
+    // Fusiona de forma ordenada dos subarreglos basándose en el atributo plays.
     private void mergePlays(Videojuego[] a, Videojuego[] l, Videojuego[] r, int left, int right, boolean asc) {
         int i = 0, j = 0, k = 0;
         while (i < left && j < right) {
@@ -461,6 +473,7 @@ public class MergeSort {
         }
     }
 
+    // Fusiona de forma ordenada dos subarreglos basándose en el atributo playing.
     private void mergePlaying(Videojuego[] a, Videojuego[] l, Videojuego[] r, int left, int right, boolean asc) {
         int i = 0, j = 0, k = 0;
         while (i < left && j < right) {
@@ -478,6 +491,7 @@ public class MergeSort {
         }
     }
 
+    // Fusiona de forma ordenada dos subarreglos basándose en el atributo backlogs.
     private void mergeBacklogs(Videojuego[] a, Videojuego[] l, Videojuego[] r, int left, int right, boolean asc) {
         int i = 0, j = 0, k = 0;
         while (i < left && j < right) {
@@ -495,6 +509,7 @@ public class MergeSort {
         }
     }
 
+    // Fusiona de forma ordenada dos subarreglos basándose en el atributo wishlist.
     private void mergeWishlist(Videojuego[] a, Videojuego[] l, Videojuego[] r, int left, int right, boolean asc) {
         int i = 0, j = 0, k = 0;
         while (i < left && j < right) {

@@ -15,6 +15,7 @@ public class JSort {
     public JSort() {
     }
 
+    // Convierte de forma segura una cadena de texto en un objeto de tipo fecha LocalDate.
     private LocalDate safeParse(String dateStr) {
         try {
             if (dateStr == null || dateStr.isEmpty() || dateStr.equals("TBD")) {
@@ -26,6 +27,7 @@ public class JSort {
         }
     }
 
+    // Métodos para ordenamiento
     public void ordenarIndex(Videojuego[] a, boolean asc) {
         Comparator<Videojuego> comp = Comparator.comparingInt(v -> v.index);
         if (!asc) comp = comp.reversed();

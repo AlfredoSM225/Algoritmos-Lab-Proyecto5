@@ -12,6 +12,7 @@ public class Radix {
     public Radix() {
     }
 
+    // Obtiene el valor numérico ASCII de un carácter en una posición específica, normalizado a minúsculas.
     private int getCharVal(String s, int d) {
         if (d < 0 || d >= s.length()) {
             return 0;
@@ -23,6 +24,7 @@ public class Radix {
         return val;
     }
 
+    // Reubica los elementos desde las listas de las cubetas de regreso al arreglo original.
     private void vaciarCubetas(Videojuego[] A, List<Videojuego>[] cubetas, boolean asc) {
         int pos = 0;
         if (asc) {
@@ -42,6 +44,7 @@ public class Radix {
         }
     }
 
+    // Métodos para ordenamiento
     public void ordenarIndex(Videojuego[] A, int n, boolean asc) {
         int exp = 1;
         int pasada = 1;
@@ -276,6 +279,7 @@ public class Radix {
         }
     }
 
+    // Convierte una cadena de fecha con formato "MMM dd, yyyy" a un valor numérico largo de tipo "yyyyMMdd".
     private long fechaANumero(String fechaStr) {
         try {
             SimpleDateFormat sdfInput = new SimpleDateFormat("MMM dd, yyyy", Locale.ENGLISH);

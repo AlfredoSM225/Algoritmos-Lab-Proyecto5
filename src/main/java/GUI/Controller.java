@@ -5,10 +5,17 @@ import GestorVideojuegos.Videojuego;
 import GestorVideojuegos.Lector;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
+
+import java.io.IOException;
 import java.net.URL;
+import java.util.Map;
 import java.util.ResourceBundle;
 
 public class Controller implements Initializable {
@@ -35,6 +42,7 @@ public class Controller implements Initializable {
 
     private Lector lector;
 
+    // Inicializa los componentes de la interfaz, enlaza las columnas de la tabla y carga los datos iniciales del archivo.
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         lector = new Lector();
@@ -69,6 +77,7 @@ public class Controller implements Initializable {
         tablaJuegos.setFixedCellSize(30);
     }
 
+    // Recupera las opciones de la interfaz, manda a ordenar el arreglo de datos y actualiza la vista de la tabla.
     @FXML
     private void ejecutarOrdenamiento() {
         Videojuego[] datos = lector.getArregloVideojuegos();
@@ -84,5 +93,54 @@ public class Controller implements Initializable {
         control.ordenar(algoritmo, categoria, asc, datos);
 
         tablaJuegos.getItems().setAll(datos);
+    }
+
+    // Carga el archivo FXML y despliega la ventana secundaria con el análisis de métricas y gráficos.
+    @FXML
+    private void abrirEstadisticas() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Estadisticas.fxml"));
+            Parent root = loader.load();
+
+            ControllerEstadisticas controller = loader.getController();
+
+            controller.setDatos(lector.getArregloVideojuegos());
+
+            Stage stage = new Stage();
+            stage.setTitle("Panel de Análisis Estadístico");
+            stage.setScene(new Scene(root));
+            stage.show();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Mide los tiempos de respuesta de todos los algoritmos de ordenamiento y abre la ventana comparativa con los resultados.
+    @FXML
+    private void mostrarVentanaTiempos() {
+        try {
+            Videojuego[] datosCopia = lector.getArregloVideojuegos().clone();
+            String categoria = comboCategoria.getValue();
+            boolean asc = comboOrden.getValue().equals("Ascendente");
+
+            ControlAlgoritmos control = new ControlAlgoritmos();
+            Map<String, Long> mapaTiempos = control.obtenerTiempos(categoria, asc, datosCopia);
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Tiempos.fxml"));
+            Parent root = loader.load();
+
+            ControllerTiempos controllerTiempos = loader.getController();
+            controllerTiempos.setTiempos(mapaTiempos);
+            controllerTiempos.setTitulo(categoria);
+
+            Stage stage = new Stage();
+            stage.setTitle("Comparativa de Tiempos de Ejecución");
+            stage.setScene(new Scene(root));
+            stage.show();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }
